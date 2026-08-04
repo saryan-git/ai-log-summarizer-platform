@@ -1,0 +1,40 @@
+replicaCount: 2
+
+image:
+  repository: aryan0927/ai-log-summarizer
+  pullPolicy: Always
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+huggingface:
+  secretName: hf-api-secret
+  secretKey: api-token
+
+# Leave blank — set via GitHub secret at deploy time
+huggingfaceApiToken: ""
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 30
+  periodSeconds: 10
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 5

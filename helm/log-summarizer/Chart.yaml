@@ -1,0 +1,6 @@
+apiVersion: v2
+name: log-summarizer
+description: AI Log Summarizer Platform - FastAPI with Hugging Face AI
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

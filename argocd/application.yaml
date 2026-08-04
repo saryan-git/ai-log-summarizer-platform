@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: log-summarizer
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/saryan-git/ai-log-summarizer-platform.git
+    targetRevision: HEAD
+    path: helm/log-summarizer
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: log-summarizer
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
